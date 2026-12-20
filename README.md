@@ -14,7 +14,7 @@ run one command and get back my tools, extensions, shortcuts and desktop setting
 A fresh Ubuntu has `wget` but not `git`, so download the repo as an archive:
 
 ```bash
-wget -qO- https://github.com/<your-username>/linux-setup/archive/refs/heads/main.tar.gz | tar xz
+wget -qO- https://github.com/Shahzaib-943/linux-setup/archive/refs/heads/main.tar.gz | tar xz
 cd linux-setup-main
 ./setup.sh
 ```
@@ -22,7 +22,7 @@ cd linux-setup-main
 Or, if git is already installed:
 
 ```bash
-git clone https://github.com/<your-username>/linux-setup.git ~/code/personal/linux-setup
+git clone https://github.com/Shahzaib-943/linux-setup.git ~/code/personal/linux-setup
 cd ~/code/personal/linux-setup
 ./setup.sh
 ```
