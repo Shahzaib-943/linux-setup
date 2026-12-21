@@ -5,10 +5,12 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/config/dconf"
+STATE_KEYS="window-size|window-maximized"
 
 for file in "$DIR"/*.ini; do
   name=$(basename "$file" .ini)
-  dconf dump "/${name//.//}/" > "$file"
+  # Leave out keys that only record window state, not a choice you made.
+  dconf dump "/${name//.//}/" | grep -vE "^($STATE_KEYS)=" > "$file"
   echo "saved $name"
 done
 echo

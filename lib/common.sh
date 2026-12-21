@@ -56,6 +56,7 @@ apt_install() {
 
   local marker="${SETUP_STATE_DIR:-/tmp}/.apt-updated"
   if [[ ! -e "$marker" ]]; then
+    apt_disable_install_media
     log "Updating package lists"
     sudo apt-get update
     touch "$marker"
@@ -63,6 +64,30 @@ apt_install() {
   sudo apt-get install -y "${missing[@]}"
   ok "installed: ${missing[*]}"
 }
+
+# The Ubuntu installer leaves an apt source pointing at the install USB/DVD (file:///cdrom).
+# Once that's gone, apt-get update errors out, so switch it off (Enabled: no, nothing deleted).
+apt_disable_install_media() {
+  local f
+  for f in /etc/apt/sources.list.d/*.sources; do
+    [[ -f "$f" ]] || continue
+    grep -qE '^URIs:.*(file:/+cdrom|cdrom:)' "$f" || continue
+    grep -qE '^Enabled:' "$f" && continue
+    sudo sed -i '1i Enabled: no' "$f"
+    ok "switched off the install-media apt source ($f)"
+  done
+  if [[ -f /etc/apt/sources.list ]] && grep -qE '^[[:space:]]*deb(-src)?[[:space:]].*cdrom:' /etc/apt/sources.list; then
+    sudo sed -i -E 's/^([[:space:]]*deb(-src)?[[:space:]].*cdrom:)/# \1/' /etc/apt/sources.list
+    ok "switched off the install-media line in /etc/apt/sources.list"
+  fi
+}
+
+# apt_refresh_needed   call after adding an apt repository, so the next apt_install
+# runs apt-get update again and sees the new packages.
+apt_refresh_needed() { rm -f "${SETUP_STATE_DIR:-/tmp}/.apt-updated"; }
+
+# is_flatpak_installed APP_ID
+is_flatpak_installed() { has_cmd flatpak && flatpak info "$1" >/dev/null 2>&1; }
 
 # ---------- settings ----------
 # load_dconf NAME   applies config/dconf/NAME.ini to the dconf path NAME describes,

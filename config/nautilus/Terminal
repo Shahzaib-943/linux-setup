@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Nautilus script: opens a terminal tab in the folder you're looking at
+# (in the open terminal window if there is one, otherwise a new window).
+# If you have exactly one folder selected, it opens there instead.
+dir=""
+mapfile -t sel <<< "${NAUTILUS_SCRIPT_SELECTED_FILE_PATHS%$'\n'}"
+if (( ${#sel[@]} == 1 )) && [[ -d "${sel[0]}" ]]; then
+  dir="${sel[0]}"
+elif [[ "${NAUTILUS_SCRIPT_CURRENT_URI:-}" == file://* ]]; then
+  dir=$(python3 -I -c 'import sys,urllib.parse as u; print(u.unquote(u.urlparse(sys.argv[1]).path))' "$NAUTILUS_SCRIPT_CURRENT_URI")
+fi
+[[ -d "$dir" ]] || dir="$PWD"
+
+if command -v ptyxis >/dev/null; then exec ptyxis --tab -d "$dir"
+elif command -v gnome-terminal >/dev/null; then exec gnome-terminal --tab --working-directory="$dir"
+else cd "$dir" && exec x-terminal-emulator
+fi

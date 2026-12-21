@@ -30,8 +30,9 @@ cd ~/code/personal/linux-setup
 During setup:
 
 1. **Run it as your normal user**, not with `sudo`. It asks for your password when it installs packages.
-2. If GNOME shows an **"Install extension?"** dialog, click **Install**.
-3. If the script ends with **"Log out and back in"**, do that to finish.
+2. When asked, type your **name and email** for git, and a passphrase for your SSH key (or press Enter for none).
+3. If GNOME shows an **"Install extension?"** dialog, click **Install**.
+4. If the script ends with **"Log out and back in"**, do that to finish.
 
 ---
 
@@ -40,9 +41,14 @@ During setup:
 | Module | What it does |
 |---|---|
 | `base` | Installs `git`, `curl` and `wget`. |
+| `git` | **Asks for your name and email** for git commits (not stored in this repo), then creates an **SSH key** (`~/.ssh/id_ed25519`) labelled with the computer's name and shows how to add it to GitHub. Skips whatever is already set up, and never replaces an existing key. |
 | `extension-manager` | Installs the **Extension Manager** app for browsing and managing GNOME extensions (apt, or Flatpak on non-Ubuntu distros). |
 | `clipboard-indicator` | Installs the **Clipboard Indicator** extension:<br>• **Super+V** opens clipboard history<br>• picking an item **pastes it straight away**<br>• the menu opens at the mouse cursor, with a search bar<br>Also moves GNOME's notification list to **Super+M** only, so Super+V isn't taken twice. |
 | `dock` | Configures the **Ubuntu Dock**:<br>• click an app to focus it, **click again to minimize it**, and see previews when it has several windows<br>• dock at the bottom, auto-hides<br>• no Trash or drive icons |
+| `nautilus-terminal` | In **Files**, press **F4** to open a terminal tab in the current folder (or in the selected folder). Also in right-click → Scripts → Terminal. Elsewhere, Ubuntu's **Ctrl+Alt+T** opens a terminal in your home folder. |
+| `terminal` | Sets up the **Ptyxis** terminal: the built-in **VS Code** color palette, dark style and an I-beam cursor. |
+| `brave` | Installs the **Brave** browser from Brave's own apt repository, so it updates with `apt upgrade`. Skipped if Brave is already installed (apt, snap or Flatpak). |
+| `vscode` | Installs **VS Code** from Microsoft's apt repository. Skipped if VS Code is already installed (apt, snap or Flatpak). |
 
 List them from the terminal:
 
@@ -76,10 +82,17 @@ linux-setup/
 ├── modules/                 # one file per piece of setup, run in number order
 │   ├── 00-base.sh
 │   ├── 10-extension-manager.sh
+│   ├── 15-git.sh
 │   ├── 20-clipboard-indicator.sh
-│   └── 30-dock.sh
+│   ├── 30-dock.sh
+│   ├── 40-nautilus-terminal.sh
+│   ├── 45-terminal.sh
+│   ├── 50-brave.sh
+│   └── 60-vscode.sh
 ├── config/
+│   ├── nautilus/Terminal    # the F4 script for Files
 │   └── dconf/               # saved GNOME settings
+│       ├── org.gnome.Ptyxis.ini
 │       ├── org.gnome.shell.extensions.clipboard-indicator.ini
 │       ├── org.gnome.shell.extensions.dash-to-dock.ini
 │       └── org.gnome.shell.keybindings.ini
@@ -148,6 +161,8 @@ Modules are plain bash, run with `set -euo pipefail`, and don't need a shebang o
 | `require_gnome` | Skip this module when not on GNOME |
 | `has_schema SCHEMA` | Whether a gsettings schema is installed |
 | `apt_install PKG...` | Install missing packages (runs `apt-get update` once per run) |
+| `apt_refresh_needed` | Call after adding an apt repository, so the next `apt_install` updates package lists again |
+| `is_flatpak_installed ID` | Whether a Flatpak app is installed |
 | `fetch URL [FILE]` | Download with curl or wget |
 | `gnome_ext_install UUID` | Install a GNOME extension for this GNOME version |
 | `gnome_ext_enable UUID` | Enable it now, or at next login if it isn't loaded yet |
