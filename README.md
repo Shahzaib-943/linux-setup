@@ -50,6 +50,7 @@ During setup:
 | `terminal` | Sets up the **Ptyxis** terminal: the built-in **VS Code** color palette, dark style and an I-beam cursor. |
 | `brave` | Installs the **Brave** browser from Brave's own apt repository, so it updates with `apt upgrade`. Skipped if Brave is already installed (apt, snap or Flatpak). |
 | `vscode` | Installs **VS Code** from Microsoft's apt repository. Skipped if VS Code is already installed (apt, snap or Flatpak). |
+| `nautilus-vscode` | Adds **Open in VS Code** to the right-click menu in **Files**, for files, folders and the empty space inside a folder. |
 | `docker` | Installs **Docker Engine** and **Docker Compose** from Docker's apt repository, starts the service at boot, and adds you to the `docker` group so `docker` works without `sudo` (log out and back in once). |
 
 List them from the terminal:
@@ -92,11 +93,13 @@ linux-setup/
 │   ├── 45-terminal.sh
 │   ├── 50-brave.sh
 │   ├── 60-vscode.sh
+│   ├── 65-nautilus-vscode.sh
 │   └── 70-docker.sh
 ├── config/
 │   ├── nautilus/
 │   │   ├── Terminal         # the F4 script for Files
-│   │   └── copy_path.py     # the Copy Path extension for Files
+│   │   ├── copy_path.py     # the Copy Path extension for Files
+│   │   └── open_in_vscode.py # the Open in VS Code extension for Files
 │   └── dconf/               # saved GNOME settings
 │       ├── org.gnome.Ptyxis.ini
 │       ├── org.gnome.shell.extensions.clipboard-indicator.ini
