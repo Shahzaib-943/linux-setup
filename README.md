@@ -46,9 +46,11 @@ During setup:
 | `clipboard-indicator` | Installs the **Clipboard Indicator** extension:<br>• **Super+V** opens clipboard history<br>• picking an item **pastes it straight away**<br>• the menu opens at the mouse cursor, with a search bar<br>Also moves GNOME's notification list to **Super+M** only, so Super+V isn't taken twice. |
 | `dock` | Configures the **Ubuntu Dock**:<br>• click an app to focus it, **click again to minimize it**, and see previews when it has several windows<br>• dock at the bottom, auto-hides<br>• no Trash or drive icons |
 | `nautilus-terminal` | In **Files**, press **F4** to open a terminal tab in the current folder (or in the selected folder). Also in right-click → Scripts → Terminal. Elsewhere, Ubuntu's **Ctrl+Alt+T** opens a terminal in your home folder. |
+| `nautilus-copy-path` | Adds **Copy Path** to the right-click menu in **Files**, for files, folders and the empty space inside a folder. The path is copied in double quotes, and several selected items go one per line. |
 | `terminal` | Sets up the **Ptyxis** terminal: the built-in **VS Code** color palette, dark style and an I-beam cursor. |
 | `brave` | Installs the **Brave** browser from Brave's own apt repository, so it updates with `apt upgrade`. Skipped if Brave is already installed (apt, snap or Flatpak). |
 | `vscode` | Installs **VS Code** from Microsoft's apt repository. Skipped if VS Code is already installed (apt, snap or Flatpak). |
+| `docker` | Installs **Docker Engine** and **Docker Compose** from Docker's apt repository, starts the service at boot, and adds you to the `docker` group so `docker` works without `sudo` (log out and back in once). |
 
 List them from the terminal:
 
@@ -86,11 +88,15 @@ linux-setup/
 │   ├── 20-clipboard-indicator.sh
 │   ├── 30-dock.sh
 │   ├── 40-nautilus-terminal.sh
+│   ├── 42-nautilus-copy-path.sh
 │   ├── 45-terminal.sh
 │   ├── 50-brave.sh
-│   └── 60-vscode.sh
+│   ├── 60-vscode.sh
+│   └── 70-docker.sh
 ├── config/
-│   ├── nautilus/Terminal    # the F4 script for Files
+│   ├── nautilus/
+│   │   ├── Terminal         # the F4 script for Files
+│   │   └── copy_path.py     # the Copy Path extension for Files
 │   └── dconf/               # saved GNOME settings
 │       ├── org.gnome.Ptyxis.ini
 │       ├── org.gnome.shell.extensions.clipboard-indicator.ini
