@@ -26,12 +26,20 @@ EOF
   apt_install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 fi
 
-# Start Docker now and at every boot.
-if systemctl is-enabled --quiet docker 2>/dev/null && systemctl is-active --quiet docker; then
-  skip "Docker service already running and enabled"
+# Don't start Docker at boot, to save RAM (installing the package turns that on).
+# docker.socket stays on, so the first docker command after a boot starts Docker by itself.
+# Only the boot setting changes: containers running right now are left alone.
+if systemctl is-enabled --quiet docker.service 2>/dev/null; then
+  sudo systemctl disable docker.service
+  ok "Docker no longer starts at boot"
 else
-  sudo systemctl enable --now docker
-  ok "Docker service started and enabled at boot"
+  skip "Docker already doesn't start at boot"
+fi
+if systemctl is-enabled --quiet docker.socket 2>/dev/null; then
+  skip "Docker already starts on first use"
+else
+  sudo systemctl enable docker.socket
+  ok "Docker will start on first use"
 fi
 
 # Membership in the docker group lets you run docker without sudo.
