@@ -1,6 +1,6 @@
-# description: Files: adds "Open in VS Code" to the right-click menu
+# description: Files: press . to open the selection in VS Code; also adds "Open in VS Code" to the right-click menu
 require_gnome
-log "Files: Open in VS Code in the right-click menu"
+log "Files: Open in VS Code (press . or right-click)"
 
 has_cmd nautilus || { skip "Files (nautilus) not installed, skipping"; exit 0; }
 
@@ -20,4 +20,4 @@ ok "installed the Open in VS Code extension"
 
 # Files loads extensions only at startup.
 nautilus -q 2>/dev/null || true
-note "Open Files again to see Open in VS Code in the right-click menu."
+note "Open Files again to use Open in VS Code (press . or right-click)."

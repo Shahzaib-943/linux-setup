@@ -51,7 +51,7 @@ During setup:
 | `terminal` | Sets up the **Ptyxis** terminal: the built-in **VS Code** color palette, dark style and an I-beam cursor. |
 | `brave` | Installs the **Brave** browser from Brave's own apt repository, so it updates with `apt upgrade`. Skipped if Brave is already installed (apt, snap or Flatpak). |
 | `vscode` | Installs **VS Code** from Microsoft's apt repository. Skipped if VS Code is already installed (apt, snap or Flatpak). |
-| `nautilus-vscode` | Adds **Open in VS Code** to the right-click menu in **Files**, for files, folders and the empty space inside a folder. |
+| `nautilus-vscode` | In **Files**, press **.** (like on GitHub) to open the selected files or folders in VS Code, or the current folder if nothing is selected. Typing a dot in a text box, such as when renaming, still works as usual. Also adds **Open in VS Code** to the right-click menu. |
 | `docker` | Installs **Docker Engine** and **Docker Compose** from Docker's apt repository, and adds you to the `docker` group so `docker` works without `sudo` (log out and back in once). To save RAM, Docker **doesn't start at boot**: it starts the first time you run a `docker` command. |
 | `tablepro` | Installs **TablePro**, a lightweight app for PostgreSQL, MySQL, SQLite and other databases, from its PPA, so it updates with `apt upgrade`. Needs Ubuntu 26.04 or later. Skipped if TablePro is already installed (apt or Flatpak). |
 
